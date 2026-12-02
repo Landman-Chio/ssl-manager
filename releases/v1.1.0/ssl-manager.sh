@@ -44,7 +44,7 @@ split_domains() {
   local raw="$1" item
   raw="${raw//,/ }"
   IFS=' ' read -r -a DOMAIN_ARRAY <<< "$raw"
-  ( ${#DOMAIN_ARRAY[@]} > 0 ) || return 1
+  ((${#DOMAIN_ARRAY[@]} > 0)) || return 1
   for item in "${DOMAIN_ARRAY[@]}"; do valid_domain "$item" || die "域名格式不正确：$item" || return 1; done
 }
 install_deps() {
