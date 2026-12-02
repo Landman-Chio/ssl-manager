@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+TARGET="/opt/ssl-manager/ssl-manager.sh"
+if [[ ! -x "$TARGET" ]]; then
+  echo "SSL Manager 尚未安装。请先执行："
+  echo "bash <(curl -fsSL https://raw.githubusercontent.com/Landman-Chio/ssl-manager/main/install.sh)"
+  exit 1
+fi
+exec "$TARGET" "$@"
